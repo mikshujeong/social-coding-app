@@ -1,0 +1,7 @@
+requests>=2.31
+rich>=13.7
+ncclient>=0.6.15
+xmltodict>=0.13
+python-dotenv>=1.0
+pytest>=8.0
+flake8>=7.0
