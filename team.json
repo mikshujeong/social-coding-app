@@ -1,0 +1,34 @@
+{
+  "team": "Ethicalm Hackers",
+  "course": "IT26210 - System Integration and Architecture (DEVASC), 4ITB",
+  "members": [
+    {
+      "name": "Mikaelah Chelzie F. Ablaza",
+      "role": "Scrum Leader & API Integration Specialist",
+      "github": "mikshujeong",
+      "emails": ["ellaablaza816@gmail.com"],
+      "aliases": []
+    },
+    {
+      "name": "Luis Kyle M. Chong",
+      "role": "Lead Python Developer & Network Automation (NETCONF)",
+      "github": "daytona-67",
+      "emails": ["luiskylemchong@gmail.com"],
+      "aliases": []
+    },
+    {
+      "name": "Christamyr M. Lee",
+      "role": "Recorder & QA/Testing Engineer",
+      "github": "myraclee",
+      "emails": ["karmachameleon114@gmail.com"],
+      "aliases": []
+    },
+    {
+      "name": "Michael Josh M. Madrid",
+      "role": "DevOps (Jenkins CI/CD) & Webex Integration",
+      "github": "ab1geiru",
+      "emails": ["michaeljosh.madrid@gmail.com"],
+      "aliases": []
+    }
+  ]
+} 

@@ -1,0 +1,15 @@
+# Start Jenkins locally:   docker compose -f jenkins/docker-compose.yml up -d --build
+# Open http://localhost:8080 ; first admin password:
+#   docker exec codehuddle-jenkins cat /var/jenkins_home/secrets/initialAdminPassword
+services:
+  jenkins:
+    build: .
+    container_name: codehuddle-jenkins
+    ports:
+      - "8080:8080"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+    restart: unless-stopped
+
+volumes:
+  jenkins_home:
