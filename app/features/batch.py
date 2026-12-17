@@ -16,7 +16,7 @@ FEATURE = {
     "sprint": 2,
 }
 
-COLUMNS = ("target", "ip", "city", "country_name", "org", "status")
+COLUMNS = ("target", "ip", "city", "country_name", "org", "asn", "status")
 
 
 def resolve_target(target: str) -> str:
@@ -65,7 +65,7 @@ def export_csv(rows, path: str) -> None:
 
 def results_table(rows) -> Table:
     table = Table(title="Batch IP lookup", header_style="bold magenta")
-    for col in ("Target", "IP", "City", "Country", "Organization", "Status"):
+    for col in ("Target", "IP", "City", "Country", "Organization", "ASN", "Status"):
         table.add_column(col)
     for row in rows:
         ok = row["status"] == "ok"
@@ -75,6 +75,7 @@ def results_table(rows) -> Table:
             str(row.get("city") or "-"),
             str(row.get("country_name") or "-"),
             str(row.get("org") or "-"),
+            str(row.get("asn") or "-"),
             "[green]ok[/green]" if ok else f"[red]{row['status']}[/red]",
         )
     return table
