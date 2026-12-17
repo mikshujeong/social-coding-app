@@ -54,6 +54,10 @@ class BatchLookupTests(unittest.TestCase):
                 handle.write("# comment\n8.8.8.8\n\n1.1.1.1\n")
             self.assertEqual(batch.read_targets(targets), ["8.8.8.8", "1.1.1.1"])
 
+    def test_asn_column_is_kept(self):
+        rows = batch.batch_lookup(["8.8.8.8"], delay=0, lookup=fake_lookup)
+        self.assertEqual(rows[0]["asn"], "AS15169")
+
 
 if __name__ == "__main__":
     unittest.main()
