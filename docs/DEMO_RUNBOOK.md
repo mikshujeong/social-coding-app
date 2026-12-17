@@ -2,12 +2,12 @@
 
 The rubric gives top marks only for **undeniable proof**: a live GitHub commit triggering Jenkins, and the result appearing in Webex. Record the demo as **one continuous take** with the system clock visible. Don't cut the moment between the push and the Webex message. Rehearse once before recording.
 
-## Before recording (Madrid's laptop runs Jenkins)
+## Before recording (Jenkins runs in the DEVASC VM)
 
-- [ ] Jenkins is running (`docker compose -f jenkins/docker-compose.yml up -d`) and the last build is green
+- [ ] Jenkins is running (`docker start codehuddle-jenkins` in the DEVASC VM) and the last build is green
 - [ ] ngrok is running on the static domain, and the repo owner confirms a green check under *Settings → Webhooks → Recent Deliveries*
 - [ ] The Webex space is open, with the bot in it
-- [ ] The CSR1000v VM is on (for `device`), and `.env` has `NETCONF_PASSWORD`
+- [ ] No live router: `device` is shown with `--help`, its clean NETCONF error, and its mocked tests
 - [ ] Lee has `feature/batch-asn` ready **locally** but **not pushed** (see step 2)
 - [ ] Screen layout: GitHub | Jenkins | Webex | terminal. Terminal font at least 16 pt
 
@@ -20,7 +20,7 @@ python -m app.main lookup 8.8.8.8
 python -m app.main myip --geo
 python -m app.main batch 8.8.8.8 1.1.1.1 google.com
 python -m app.main distance 8.8.8.8 1.1.1.1 --units km
-python -m app.main device            # Chong: then verify on the router with "show running-config | include hostname"
+python -m app.main device --help     # Chong: no live router; then run it without --help to show the clean error
 python -m app.main features          # shows who built what
 ```
 
