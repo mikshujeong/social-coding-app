@@ -6,8 +6,4 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends python3 python3-venv python3-pip git \
     && rm -rf /var/lib/apt/lists/*
 
-# Pre-install the plugins the Jenkinsfile uses
-RUN jenkins-plugin-cli --plugins \
-    git github workflow-aggregator junit timestamper credentials-binding
-
 USER jenkins
